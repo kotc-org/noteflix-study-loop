@@ -1,0 +1,17 @@
+{
+  "name": "noteflix-study-loop",
+  "displayName": "Noteflix Study Loop",
+  "version": "1.0.0",
+  "description": "Turn supplied study material into source-faithful study guides, flashcards, quiz-first review, and study plans, then save confirmed private notes to Noteflix.",
+  "logo": "./assets/noteflix-icon.png",
+  "suggestedPrompts": [
+    "Turn my lecture notes below into a source-faithful study guide and flag anything that conflicts.",
+    "Quiz me one question at a time on the chapter excerpt below and focus on whatever I miss.",
+    "My exam is Friday and I have 45 minutes each night. Build a review plan for these three topics."
+  ],
+  "author": {
+    "name": "Noteflix",
+    "url": "https://noteflix.com"
+  },
+  "homepage": "https://chatgpt.noteflix.com/about"
+}

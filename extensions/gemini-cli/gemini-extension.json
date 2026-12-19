@@ -1,0 +1,11 @@
+{
+  "name": "noteflix-study-loop",
+  "version": "1.0.0",
+  "description": "Turn supplied study material into source-faithful study guides, flashcards, quiz-first review, and study plans, then save confirmed private notes to Noteflix.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "noteflix": {
+      "httpUrl": "https://chatgpt.noteflix.com/mcp"
+    }
+  }
+}

@@ -58,6 +58,22 @@ The universal package entry point is `.codex-plugin/plugin.json`. It bundles the
 
 After publication, install Noteflix from the Plugins Directory in ChatGPT or from `/plugins` in Codex CLI. Start a new conversation after installation, then use a natural-language prompt from above or invoke `@noteflix`.
 
+## Gemini CLI and Antigravity
+
+Gemini CLI loads the extension in `extensions/gemini-cli/`: `gemini-extension.json` connects the `noteflix` MCP server at `https://chatgpt.noteflix.com/mcp`, and `GEMINI.md` carries the Study Loop workflow.
+
+```bash
+gemini extensions install ./noteflix-study-loop/extensions/gemini-cli
+```
+
+Antigravity loads the plugin in `clients/antigravity/`: `plugin.json`, `mcp_config.json`, and the `noteflix-study-loop` skill. See [clients/antigravity/README.md](clients/antigravity/README.md).
+
+Validate all four platform packages:
+
+```bash
+node scripts/validate-plugins.mjs
+```
+
 ## Claude compatibility
 
 Claude Code remains supported through `.claude-plugin/plugin.json` and the same skill bundle. Clone this repository and start Claude Code with the plugin directory:
