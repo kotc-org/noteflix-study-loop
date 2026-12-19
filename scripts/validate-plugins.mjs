@@ -4,7 +4,7 @@
 // Usage: node scripts/validate-plugins.mjs
 
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -125,7 +125,7 @@ function requireUrl(file, label, actual) {
 
 function requireFile(file, baseDir, ref) {
   const target = resolve(join(root, baseDir), ref);
-  if (!target.startsWith(root + "/")) {
+  if (!target.startsWith(root + sep)) {
     fail(file, `path ${ref} escapes the repository`);
     return null;
   }
@@ -262,11 +262,11 @@ function requireFile(file, baseDir, ref) {
   const skillFile = "clients/antigravity/skills/noteflix-study-loop/SKILL.md";
   const skill = readText(skillFile);
   if (skill !== null) {
-    const match = skill.match(/^---\n([\s\S]*?)\n---\n/);
+    const match = skill.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
     if (!match) fail(skillFile, "must start with YAML frontmatter delimited by ---");
     else {
       const fields = {};
-      for (const line of match[1].split("\n")) {
+      for (const line of match[1].split(/\r?\n/)) {
         const pair = line.match(/^([A-Za-z_][\w-]*):\s*(.*)$/);
         if (!pair) {
           fail(skillFile, `frontmatter line is not a simple key: value pair: ${JSON.stringify(line)}`);
@@ -300,7 +300,7 @@ for (const file of NEW_TEXT_FILES) {
 for (const file of NEW_TEXT_FILES) {
   const text = readText(file);
   if (text === null) continue;
-  const lines = text.split("\n");
+  const lines = text.split(/\r?\n/);
   lines.forEach((line, index) => {
     if (line.includes(MIDDLE_DOT)) fail(`${file}:${index + 1}`, "contains a middle dot");
     for (const phrase of BANNED_PHRASES) {
@@ -320,7 +320,7 @@ for (const file of NEW_TEXT_FILES) {
 for (const file of SECRET_SCAN_FILES) {
   const text = readText(file);
   if (text === null) continue;
-  const lines = text.split("\n");
+  const lines = text.split(/\r?\n/);
   lines.forEach((line, index) => {
     for (const { label, re } of SECRET_PATTERNS) {
       if (re.test(line)) fail(`${file}:${index + 1}`, `looks like a hardcoded secret (${label})`);
